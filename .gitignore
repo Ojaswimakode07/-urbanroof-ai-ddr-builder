@@ -10,3 +10,7 @@ demo_output/
 data/extracted/
 .http*.log
 .streamlit*.log
+submission_package/generated_ddr_report.pdf
+submission_package/report.html
+submission_package/report.json
+submission_package/*.mp4

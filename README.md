@@ -15,6 +15,7 @@ UrbanRoof AI DDR Builder is an applied AI workflow that turns technical site ins
 - Produces:
   - `report.html`
   - `report.json`
+  - `submission_package/generated_ddr_report.pdf`
   - extracted image assets
 - Includes a frontend where you can upload PDFs, generate the DDR, review the output, and download artifacts
 
@@ -71,7 +72,7 @@ This opens a UI where you can:
 - Upload the inspection and thermal PDFs
 - Generate the DDR from the browser
 - Review the structured output and extracted images
-- Download `report.html` and `report.json`
+- Download `generated_ddr_report.pdf`, `report.html`, and `report.json`
 
 ### CLI
 
@@ -90,6 +91,7 @@ python -m src.ddr_builder.cli ^
 
 - `output/report.html`: client-friendly DDR with images placed under matching observations
 - `output/report.json`: structured machine-readable DDR data
+- `submission_package/generated_ddr_report.pdf`: submission-ready PDF saved when `Download Report` is clicked in the UI
 - `output/assets/`: extracted source images
 
 ## How It Handles Edge Cases

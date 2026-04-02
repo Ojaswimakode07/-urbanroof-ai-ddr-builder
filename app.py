@@ -8,6 +8,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.ddr_builder.pdf_export import build_submission_pdf_bytes
 from src.ddr_builder.pipeline import generate_ddr
 
 
@@ -16,6 +17,16 @@ st.set_page_config(
     page_icon="UR",
     layout="wide",
 )
+
+
+SUBMISSION_PDF_PATH = Path("submission_package") / "generated_ddr_report.pdf"
+
+
+def _persist_submission_pdf(pdf_bytes: bytes, output_path: str) -> None:
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(pdf_bytes)
+    st.session_state["submission_pdf_saved"] = output_path
 
 
 def _inject_styles() -> None:
@@ -709,6 +720,7 @@ if "report" in st.session_state:
     report = st.session_state["report"]
     output_dir = Path(st.session_state["output_dir"])
     html_path = output_dir / "report.html"
+    pdf_bytes = build_submission_pdf_bytes(report)
     observation_count, image_count, missing_count = _report_stats(report)
 
     st.markdown(
@@ -765,10 +777,19 @@ if "report" in st.session_state:
             """
             <div class="note-box">
               <div class="mini-heading">Download Deliverables</div>
-              <div class="report-copy">Take the JSON for structured evaluation or the HTML report for a client-facing shareable output.</div>
+              <div class="report-copy">Download the submission PDF, structured JSON, or rendered HTML output from the current DDR run.</div>
             </div>
             """,
             unsafe_allow_html=True,
+        )
+        st.download_button(
+            "Download Report",
+            data=pdf_bytes,
+            file_name="generated_ddr_report.pdf",
+            mime="application/pdf",
+            on_click=_persist_submission_pdf,
+            args=(pdf_bytes, str(SUBMISSION_PDF_PATH)),
+            use_container_width=True,
         )
         st.download_button(
             "Download JSON",
@@ -784,6 +805,8 @@ if "report" in st.session_state:
             mime="text/html",
             use_container_width=True,
         )
+        if st.session_state.get("submission_pdf_saved"):
+            st.caption(f"Saved the submission copy to `{st.session_state['submission_pdf_saved']}`.")
 
     for item in report.get("area_wise_observations", []):
         st.markdown(
