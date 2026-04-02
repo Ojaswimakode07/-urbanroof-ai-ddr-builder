@@ -1,6 +1,10 @@
-# DDR Report Generator
+# UrbanRoof AI DDR Builder
 
-This project turns two technical site inspection PDFs into a structured DDR (Detailed Diagnostic Report) and now includes a polished Streamlit frontend for the assignment demo.
+UrbanRoof AI DDR Builder is an applied AI workflow that turns technical site inspection PDFs into a structured DDR (Detailed Diagnostic Report), with a polished Streamlit frontend for demo and evaluation.
+
+## Recommended Repository Name
+
+`urbanroof-ai-ddr-builder`
 
 ## What It Does
 
