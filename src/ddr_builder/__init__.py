@@ -1,0 +1,1 @@
+"""DDR report generator package."""

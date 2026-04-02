@@ -1,0 +1,12 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+output/
+demo_output/
+data/extracted/
+.http*.log
+.streamlit*.log
